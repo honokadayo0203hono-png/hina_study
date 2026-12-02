@@ -1,0 +1,9 @@
+{
+  "name": "HINA STUDY - 暗記カード",
+  "short_name": "HINA STUDY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7fcff",
+  "theme_color": "#dff3ff",
+  "lang": "ja"
+}
