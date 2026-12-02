@@ -1,130 +1,68 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#dff3ff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="HINA STUDY">
-<link rel="manifest" href="manifest.webmanifest">
-<title>HINA STUDY</title>
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff3ff"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><title>HINA STUDY</title>
 <style>
-:root{--blue:#dff3ff;--deep:#28658b;--ink:#244c68;--line:#c5e5f5;--bg:#f7fcff;--white:#fff}
+:root{--blue:#dff3ff;--deep:#28658b;--ink:#244c68;--line:#c5e5f5;--bg:#f7fcff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif}
-header{background:var(--blue);padding:22px 18px 18px;border-radius:0 0 24px 24px}
-h1{margin:0;color:var(--deep);font-size:24px}header p{margin:5px 0 0;color:#527c98;font-size:12px}
-main{max-width:650px;margin:auto;padding:16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
-.stat,.panel,.flash{background:white;border:1px solid var(--line);border-radius:17px;padding:13px}
-.stat{text-align:center}.stat strong{display:block;font-size:23px;color:var(--deep)}.stat span{font-size:11px;color:#64849a}
-nav{display:flex;gap:7px;margin:12px 0 16px}button,.tab{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:650;cursor:pointer}
-.tab{background:#edf7fc;color:#527c98;flex:1}.tab.active,button.primary{background:#bfe7fb;color:#245b80}
-button{background:#edf7fc;color:#315e7c}button:disabled{opacity:.4}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+header{background:var(--blue);padding:22px 18px 18px;border-radius:0 0 24px 24px}h1{margin:0;color:var(--deep);font-size:24px}
+header p{margin:5px 0 0;color:#527c98;font-size:12px}main{max-width:680px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}.stat,.panel,.flash,.subjects{background:white;border:1px solid var(--line);border-radius:17px;padding:13px}
+.stat{text-align:center}.stat strong{display:block;font-size:23px;color:var(--deep)}.stat span,.small{font-size:11px;color:#64849a}
+nav,.row{display:flex;gap:8px;margin:12px 0}button,.tab{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:650;cursor:pointer;background:#edf7fc;color:#315e7c}
+.tab{flex:1;color:#527c98}.tab.active,button.primary{background:#bfe7fb;color:#245b80}button:disabled{opacity:.4}
 input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font:inherit}
-textarea{min-height:76px;resize:vertical}.row{display:flex;gap:8px}.row>*{flex:1}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}textarea{min-height:76px;resize:vertical}.row>*{flex:1;min-width:0}
 .flash{background:#e8f6ff;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;margin:12px 0}
-.flash .q{font-size:21px;font-weight:700;white-space:pre-wrap;margin:auto; padding:24px 0}
-.small{font-size:12px;color:#64849a}.pill{display:inline-block;background:#d8effc;color:#28658b;padding:5px 9px;border-radius:20px;font-size:11px}
-.listitem{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:white}
-.listitem p{white-space:pre-wrap}.hidden{display:none!important}.hint{background:#f0f9ff;border-radius:12px;padding:12px;font-size:12px;color:#527c98;line-height:1.6}
-footer{text-align:center;color:#7795a8;font-size:11px;padding:18px}
-</style>
-</head>
-<body>
+.q{font-size:21px;font-weight:700;white-space:pre-wrap;margin:auto;padding:24px 0}.pill{display:inline-block;background:#d8effc;color:#28658b;padding:5px 9px;border-radius:20px;font-size:11px}
+.hidden{display:none!important}.hint{background:#f0f9ff;border-radius:12px;padding:12px;font-size:12px;color:#527c98;line-height:1.6}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subject-btn{background:#edf8ff;border:1px solid #d5edf9;color:#356f91;border-radius:13px;padding:12px 9px;text-align:left;min-height:58px}
+.subject-btn.selected{background:#cdeeff;border:2px solid #82c8ec}.subject-btn span{display:block;font-size:11px;font-weight:500;color:#6c91a7;margin-top:3px}
+.listitem{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:white}.listitem p{white-space:pre-wrap}
+footer{text-align:center;color:#7795a8;font-size:11px;padding:18px}@media(min-width:560px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
 <header><h1>🩵 HINA STUDY</h1><p>MY LITTLE MEMORY BOOK　♡</p><h2 style="color:#28658b;font-size:18px;margin:16px 0 0">今日もコツコツ暗記しよう！</h2></header>
 <main>
-<section class="stats">
- <div class="stat"><strong id="total">0</strong><span>総カード数</span></div>
- <div class="stat"><strong id="known">0</strong><span>習得済み</span></div>
- <div class="stat"><strong id="todo">0</strong><span>未習得</span></div>
-</section>
-<nav>
- <button class="tab active" data-page="study">📖 暗記</button>
- <button class="tab" data-page="add">✏️ 作成</button>
- <button class="tab" data-page="list">📚 一覧</button>
-</nav>
+<section class="stats"><div class="stat"><strong id="total">0</strong><span>総カード数</span></div><div class="stat"><strong id="known">0</strong><span>習得済み</span></div><div class="stat"><strong id="todo">0</strong><span>未習得</span></div></section>
+<section class="subjects"><b style="color:#28658b">📚 勉強する教科を選んでね</b><p class="small">教科を選ぶと、その教科のカードだけ表示されるよ。</p><div class="subject-grid" id="subjectGrid"></div></section>
+<nav><button class="tab active" data-page="study">📖 暗記</button><button class="tab" data-page="add">✏️ 作成</button><button class="tab" data-page="list">📚 一覧</button></nav>
 <section id="study">
- <label>表示するカード</label>
- <select id="filter"><option value="all">すべて</option><option value="todo">未習得だけ</option><option value="known">習得済みだけ</option></select>
- <div class="flash">
-  <div style="display:flex;justify-content:space-between"><span class="pill" id="subjectTag">科目</span><span class="small" id="counter">0 / 0</span></div>
-  <div><div class="small" id="side">QUESTION</div><div class="q" id="question">カードを追加してね！</div></div>
-  <button class="primary" id="reveal">答えを見る ♡</button>
- </div>
- <div class="row"><button id="prev">前へ</button><button id="next">次へ</button></div>
- <div class="row" style="margin-top:9px"><button id="markKnown">✓ 覚えた！</button><button id="markTodo">× まだ！</button></div>
+<label>表示するカード</label><div class="row"><select id="filter"><option value="all">すべて</option><option value="todo">未習得だけ</option><option value="known">習得済みだけ</option></select><select id="studySubject"><option value="all">すべての教科</option></select></div>
+<div class="flash"><div style="display:flex;justify-content:space-between"><span class="pill" id="subjectTag">教科</span><span class="small" id="counter">0 / 0</span></div><div><div class="small" id="side">QUESTION</div><div class="q" id="question">カードを追加してね！</div></div><button class="primary" id="reveal">答えを見る ♡</button></div>
+<div class="row"><button id="prev">前へ</button><button id="next">次へ</button></div><div class="row"><button id="markKnown">✓ 覚えた！</button><button id="markTodo">× まだ！</button></div>
 </section>
-<section id="add" class="hidden panel">
- <h3 style="margin-top:0">新しい暗記カード</h3>
- <label>教科・科目</label><input id="subject" placeholder="例：食品製造">
- <label>問題（表面）</label><textarea id="front" placeholder="例：ケルダール法とは？"></textarea>
- <label>答え（裏面）</label><textarea id="back" placeholder="例：タンパク質量を測定する定量法"></textarea>
- <button class="primary" style="width:100%;margin-top:12px" id="save">＋ カードを保存</button>
- <hr style="border:0;border-top:1px solid #d9edf7;margin:18px 0">
- <h3>📷 写真を添付</h3>
- <input type="file" id="photo" accept="image/*" capture="environment">
- <p class="hint">写真はこの端末内に保存できます。写真の文字を自動で読み取るOCR機能は含まれていません。写真を見ながら問題・答えを入力するか、ChatGPTに写真を送ってカード文を作ってから貼り付けてね。</p>
- <img id="preview" class="hidden" style="width:100%;border-radius:12px;margin-top:10px">
- <button id="savePhoto" style="width:100%;margin-top:9px">写真をこのカードに添付</button>
-</section>
-<section id="list" class="hidden">
- <div class="row"><button id="export">データを書き出す</button><button id="importBtn">データを読み込む</button></div>
- <input id="importFile" type="file" accept="application/json" class="hidden">
- <p class="hint">カードはこの端末のブラウザに自動保存されます。機種変更やブラウザデータ削除に備えて、ときどき「データを書き出す」でバックアップしてね。</p>
- <div id="cardsList"></div>
-</section>
-<footer>♡ HINA'S STUDY TIME ♡<br>カードの内容はこの端末に保存されます</footer>
-</main>
+<section id="add" class="hidden panel"><h3>新しい暗記カード</h3>
+<label>教科・科目</label><input id="subject" list="subjectSuggestions" placeholder="例：食品製造（自由に入力OK）">
+<datalist id="subjectSuggestions"><option value="食品化学"><option value="食品製造"><option value="食品衛生"><option value="栄養"><option value="化学"><option value="生物"><option value="その他"></datalist>
+<label>問題（表面）</label><textarea id="front" placeholder="例：ケルダール法とは？"></textarea><label>答え（裏面）</label><textarea id="back" placeholder="答えを入力"></textarea>
+<button class="primary" style="width:100%" id="save">＋ カードを保存</button><hr><h3>📷 写真を添付</h3><input type="file" id="photo" accept="image/*" capture="environment"><p class="hint">写真はこの端末内に保存できます。OCR機能はありません。写真を見ながら問題・答えを入力してね。</p><img id="preview" class="hidden" style="width:100%;border-radius:12px"><button id="savePhoto" style="width:100%;margin-top:8px">写真をこのカードに添付</button></section>
+<section id="list" class="hidden"><div class="row"><button id="export">データを書き出す</button><button id="importBtn">データを読み込む</button></div><input id="importFile" type="file" accept="application/json" class="hidden"><p class="hint">カードはこの端末のブラウザに自動保存されます。ときどきバックアップしてね。</p><label>一覧を教科で絞り込む</label><select id="listSubject"><option value="all">すべての教科</option></select><div id="cardsList"></div></section>
+<footer>♡ HINA'S STUDY TIME ♡<br>カードの内容はこの端末に保存されます</footer></main>
 <script>
-const KEY='hina-study-cards-v1';
-let cards=[];try{cards=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){cards=[]}
-let idx=0,revealed=false,photoData=null;
-const $=id=>document.getElementById(id);
-function persist(){localStorage.setItem(KEY,JSON.stringify(cards));render()}
-function filtered(){let f=$('filter').value;return cards.filter(c=>f==='all'||(f==='known'?c.known:!c.known))}
+const KEY='hina-study-cards-v1';let cards=[];try{cards=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+let idx=0,revealed=false,photoData=null,selected='all';const $=id=>document.getElementById(id);
+const defaults=['食品化学','食品製造','食品衛生','栄養','化学','生物','その他'];
+function subjects(){return [...new Set([...defaults,...cards.map(c=>(c.subject||'その他').trim()).filter(Boolean)])]}
+function filtered(){let f=$('filter').value,s=$('studySubject').value;return cards.filter(c=>(s==='all'||(c.subject||'その他')===s)&&(f==='all'||(f==='known'?c.known:!c.known)))}
+function page(n){document.querySelectorAll('main>section[id]').forEach(x=>x.classList.toggle('hidden',x.id!==n));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===n))}
+document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>page(x.dataset.page));
 function render(){
  $('total').textContent=cards.length;$('known').textContent=cards.filter(c=>c.known).length;$('todo').textContent=cards.filter(c=>!c.known).length;
- let a=filtered();if(idx>=a.length)idx=Math.max(0,a.length-1);let c=a[idx];
- $('counter').textContent=a.length?`${idx+1} / ${a.length}`:'0 / 0';
- $('subjectTag').textContent=c?.subject||'科目';$('side').textContent=revealed?'ANSWER':'QUESTION';
- $('question').textContent=c?(revealed?c.back:c.front):'カードを追加してね！';
- $('reveal').textContent=revealed?'問題に戻る':'答えを見る ♡';
- $('prev').disabled=idx===0;$('next').disabled=!a.length||idx>=a.length-1;
- $('markKnown').disabled=!c;$('markTodo').disabled=!c;
- $('cardsList').innerHTML='';
- cards.forEach(c=>{
-  let d=document.createElement('div');d.className='listitem';
-  let title=document.createElement('strong');title.textContent=c.front;
-  let sub=document.createElement('div');sub.className='small';sub.textContent=c.subject+' ・ '+(c.known?'習得済み':'未習得');
-  let ans=document.createElement('p');ans.textContent='答え：'+c.back;
-  d.append(title,sub,ans);
-  if(c.photo){let im=document.createElement('img');im.src=c.photo;im.style='width:100%;border-radius:9px';d.append(im)}
-  let del=document.createElement('button');del.textContent='削除';del.onclick=()=>{if(confirm('このカードを削除する？')){cards=cards.filter(x=>x.id!==c.id);persist()}};
-  d.append(del);$('cardsList').append(d);
- });
+ const names=subjects(),grid=$('subjectGrid');grid.innerHTML='';
+ function addTile(name,count){let b=document.createElement('button');b.className='subject-btn'+(selected===name?' selected':'');let strong=document.createElement('b');strong.textContent=name==='all'?'🌸 すべての教科':name;let small=document.createElement('span');small.textContent=count+' 枚のカード';b.append(strong,small);b.onclick=()=>{selected=name;$('studySubject').value=name;idx=0;revealed=false;page('study');render()};grid.append(b)}
+ addTile('all',cards.length);names.forEach(n=>addTile(n,cards.filter(c=>(c.subject||'その他')===n).length));
+ ['studySubject','listSubject'].forEach(id=>{let sel=$(id),old=id==='studySubject'?selected:sel.value;sel.innerHTML='';let all=document.createElement('option');all.value='all';all.textContent='すべての教科';sel.append(all);names.forEach(n=>{let o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)});sel.value=names.includes(old)?old:'all'});
+ let a=filtered();if(idx>=a.length)idx=Math.max(0,a.length-1);let c=a[idx];$('counter').textContent=a.length?`${idx+1} / ${a.length}`:'0 / 0';$('subjectTag').textContent=c?.subject||'教科';$('side').textContent=revealed?'ANSWER':'QUESTION';$('question').textContent=c?(revealed?c.back:c.front):'この教科にはまだカードがないよ。作成から追加してね！';$('reveal').textContent=revealed?'問題に戻る':'答えを見る ♡';$('prev').disabled=idx===0;$('next').disabled=!a.length||idx>=a.length-1;$('markKnown').disabled=$('markTodo').disabled=!c;renderList();
 }
-function page(name){document.querySelectorAll('main>section[id]').forEach(s=>s.classList.toggle('hidden',s.id!==name));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===name))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>page(b.dataset.page));
-$('filter').onchange=()=>{idx=0;revealed=false;render()};
-$('reveal').onclick=()=>{if(filtered().length){revealed=!revealed;render()}};
-$('prev').onclick=()=>{idx=Math.max(0,idx-1);revealed=false;render()};
-$('next').onclick=()=>{idx=Math.min(filtered().length-1,idx+1);revealed=false;render()};
-$('markKnown').onclick=()=>{let c=filtered()[idx];if(c){c.known=true;revealed=false;persist()}};
-$('markTodo').onclick=()=>{let c=filtered()[idx];if(c){c.known=false;revealed=false;persist()}};
-$('save').onclick=()=>{
- let f=$('front').value.trim(),b=$('back').value.trim(),s=$('subject').value.trim()||'その他';
- if(!f||!b){alert('問題と答えを入力してね！');return}
- cards.push({id:Date.now()+Math.random(),subject:s,front:f,back:b,known:false,photo:photoData});
- $('front').value='';$('back').value='';photoData=null;$('preview').classList.add('hidden');persist();alert('カードを保存したよ！');page('study');idx=filtered().length-1;
-};
-$('photo').onchange=e=>{let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{photoData=r.result;$('preview').src=photoData;$('preview').classList.remove('hidden')};r.readAsDataURL(file)};
-$('savePhoto').onclick=()=>{if(!photoData){alert('先に写真を選んでね');return}alert('写真を選択したよ。問題と答えを入力して「カードを保存」すると一緒に保存されるよ。')};
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify(cards,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hina-study-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;if(confirm('現在のカードを読み込んだデータで置き換える？')){cards=data;persist();alert('読み込み完了！')}}catch(_){alert('読み込めないファイルです')}};r.readAsText(f)};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
-</script>
-</body></html>
+function renderList(){let root=$('cardsList');root.innerHTML='';let s=$('listSubject').value,arr=cards.filter(c=>s==='all'||(c.subject||'その他')===s);if(!arr.length){root.textContent='この教科にはまだカードがないよ。';return}arr.forEach(c=>{let d=document.createElement('div');d.className='listitem';let t=document.createElement('b');t.textContent=c.front;let meta=document.createElement('div');meta.className='small';meta.textContent=(c.subject||'その他')+' ・ '+(c.known?'習得済み':'未習得');let ans=document.createElement('p');ans.textContent='答え：'+c.back;d.append(t,meta,ans);if(c.photo){let im=document.createElement('img');im.src=c.photo;im.style='width:100%;border-radius:9px';d.append(im)}let del=document.createElement('button');del.textContent='削除';del.onclick=()=>{if(confirm('このカードを削除する？')){cards=cards.filter(x=>x.id!==c.id);persist()}};d.append(del);root.append(d)})}
+function persist(){localStorage.setItem(KEY,JSON.stringify(cards));render()}
+$('filter').onchange=()=>{idx=0;revealed=false;render()};$('studySubject').onchange=()=>{selected=$('studySubject').value;idx=0;revealed=false;render()};$('listSubject').onchange=renderList;
+$('reveal').onclick=()=>{if(filtered().length){revealed=!revealed;render()}};$('prev').onclick=()=>{idx=Math.max(0,idx-1);revealed=false;render()};$('next').onclick=()=>{idx=Math.min(filtered().length-1,idx+1);revealed=false;render()};
+$('markKnown').onclick=()=>{let c=filtered()[idx];if(c){c.known=true;revealed=false;persist()}};$('markTodo').onclick=()=>{let c=filtered()[idx];if(c){c.known=false;revealed=false;persist()}};
+$('save').onclick=()=>{let f=$('front').value.trim(),b=$('back').value.trim(),s=$('subject').value.trim()||'その他';if(!f||!b){alert('問題と答えを入力してね！');return}cards.push({id:Date.now()+Math.random(),subject:s,front:f,back:b,known:false,photo:photoData});$('front').value='';$('back').value='';photoData=null;$('preview').classList.add('hidden');selected=s;persist();alert('カードを保存したよ！');page('study');$('studySubject').value=s;idx=filtered().length-1;render()};
+$('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{photoData=r.result;$('preview').src=photoData;$('preview').classList.remove('hidden')};r.readAsDataURL(f)};
+$('savePhoto').onclick=()=>alert(photoData?'写真を選択したよ。問題と答えを入力してカードを保存すると一緒に保存されるよ。':'先に写真を選んでね');
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(cards,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hina-study-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;if(confirm('現在のカードを読み込んだデータで置き換える？')){cards=data;selected='all';persist();alert('読み込み完了！')}}catch(_){alert('読み込めないファイルです')}};r.readAsText(f)};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+</script></body></html>
